@@ -1,0 +1,748 @@
+// Colors
+$primary-color: #FFA500;
+$dark-text: #333;
+$light-bg: #F5F5DC;
+$white: #FFFFFF;
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+// Hero Section
+.hero-section {
+  background-color: $light-bg;
+  padding: 4rem 0;
+  
+  .hero-content {
+    display: flex;
+    align-items: center;
+    gap: 4rem;
+    
+    .hero-text {
+      flex: 1;
+      
+      .section-label {
+        font-size: 0.9rem;
+        color: $dark-text;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 1rem;
+        font-weight: 600;
+      }
+      
+      .hero-title {
+        font-family: 'Georgia', serif;
+        font-size: 3.5rem;
+        font-weight: bold;
+        color: $dark-text;
+        margin-bottom: 1.5rem;
+        line-height: 1.2;
+      }
+      
+      .hero-description {
+        font-size: 1.1rem;
+        color: $dark-text;
+        margin-bottom: 2rem;
+        line-height: 1.6;
+      }
+      
+      .cta-button {
+        display: inline-block;
+        padding: 1rem 2.5rem;
+        background-color: $primary-color;
+        color: white;
+        text-decoration: none;
+        font-weight: bold;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        border-radius: 4px;
+        transition: all 0.3s ease;
+        
+        &:hover {
+          background-color: darken($primary-color, 10%);
+          transform: translateY(-2px);
+        }
+      }
+    }
+    
+    .hero-books {
+      flex: 1;
+      display: flex;
+      gap: 1rem;
+      justify-content: flex-end;
+      
+      .book-cover {
+        width: 150px;
+        height: 220px;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        
+        img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+        }
+      }
+    }
+  }
+}
+
+
+// Discover Section
+.discover-section {
+  background-color: $white;
+  padding: 4rem 0;
+  
+  .section-title {
+    font-family: 'Georgia', serif;
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: $dark-text;
+    text-align: center;
+    margin-bottom: 1rem;
+  }
+  
+  .section-subtitle {
+    text-align: center;
+    color: $dark-text;
+    margin-bottom: 3rem;
+    font-size: 1.1rem;
+  }
+  
+  .books-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-bottom: 3rem;
+    
+    .book-item {
+      text-align: center;
+      
+      .book-cover-wrapper {
+        width: 100%;
+        height: 350px;
+        margin-bottom: 1rem;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        
+        img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+        }
+      }
+      
+      .book-title {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: $dark-text;
+        margin-bottom: 0.5rem;
+      }
+      
+      .book-author {
+        color: #666;
+        font-size: 0.9rem;
+        margin-bottom: 0.5rem;
+      }
+      
+      .book-rating {
+        margin-bottom: 0.5rem;
+        
+        .star {
+          color: #ddd;
+          font-size: 1rem;
+          
+          &.filled {
+            color: #FFD700;
+          }
+        }
+      }
+      
+      .book-price {
+        font-size: 1.1rem;
+        font-weight: bold;
+        color: $dark-text;
+      }
+    }
+  }
+  
+  .discover-button {
+    display: block;
+    text-align: center;
+    padding: 1rem 2.5rem;
+    background-color: $primary-color;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-radius: 4px;
+    margin: 0 auto;
+    max-width: 300px;
+    transition: all 0.3s ease;
+    
+    &:hover {
+      background-color: darken($primary-color, 10%);
+      transform: translateY(-2px);
+    }
+  }
+}
+
+// Categories Section
+.categories-section {
+  background-color: $white;
+  padding: 4rem 0;
+  
+  .section-title {
+    font-family: 'Georgia', serif;
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: $dark-text;
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+  
+  .categories-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-bottom: 3rem;
+    
+    .category-card {
+      height: 250px;
+      border-radius: 12px;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+      
+      &:hover {
+        transform: scale(1.05);
+      }
+      
+      .category-overlay {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+        padding: 2rem;
+        color: white;
+        
+        h3 {
+          font-size: 1.3rem;
+          font-weight: bold;
+          margin: 0;
+        }
+      }
+    }
+  }
+  
+  .discover-button {
+    display: block;
+    text-align: center;
+    padding: 1rem 2.5rem;
+    background-color: $primary-color;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-radius: 4px;
+    margin: 0 auto;
+    max-width: 300px;
+    transition: all 0.3s ease;
+    
+    &:hover {
+      background-color: darken($primary-color, 10%);
+      transform: translateY(-2px);
+    }
+  }
+}
+
+// Bestseller Section
+.bestseller-section {
+  background: linear-gradient(135deg, #87CEEB 0%, #B0E0E6 100%);
+  padding: 4rem 0;
+  position: relative;
+  overflow: hidden;
+  
+  .bestseller-content {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    gap: 4rem;
+    
+    .bestseller-image {
+      flex: 1;
+      position: relative;
+      
+      .bestseller-book {
+        width: 300px;
+        height: 450px;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+        
+        img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+        }
+      }
+    }
+    
+    .bestseller-text {
+      flex: 1;
+      background: $white;
+      padding: 3rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      
+      .section-label {
+        font-size: 0.9rem;
+        color: $dark-text;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 1rem;
+        font-weight: 600;
+      }
+      
+      .bestseller-title {
+        font-family: 'Georgia', serif;
+        font-size: 2.5rem;
+        font-weight: bold;
+        color: $dark-text;
+        margin-bottom: 1.5rem;
+      }
+      
+      .bestseller-description {
+        font-size: 1.1rem;
+        color: $dark-text;
+        margin-bottom: 2rem;
+        line-height: 1.6;
+      }
+      
+      .cta-button {
+        display: inline-block;
+        padding: 1rem 2.5rem;
+        background-color: $primary-color;
+        color: white;
+        text-decoration: none;
+        font-weight: bold;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        border-radius: 4px;
+        transition: all 0.3s ease;
+        
+        &:hover {
+          background-color: darken($primary-color, 10%);
+          transform: translateY(-2px);
+        }
+      }
+    }
+  }
+}
+
+// Author Section
+.author-section {
+  background-color: $white;
+  padding: 4rem 0;
+  
+  .section-title {
+    font-family: 'Georgia', serif;
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: $dark-text;
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+  
+  .author-content {
+    display: flex;
+    gap: 4rem;
+    align-items: flex-start;
+    
+    .author-image {
+      flex: 1;
+      
+      img {
+        width: 100%;
+        max-width: 400px;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      }
+    }
+    
+    .author-info {
+      flex: 1;
+      
+      .author-name {
+        font-size: 2rem;
+        font-weight: bold;
+        color: $dark-text;
+        margin-bottom: 1rem;
+      }
+      
+      .author-bio {
+        font-size: 1.1rem;
+        color: $dark-text;
+        line-height: 1.6;
+        margin-bottom: 2rem;
+      }
+      
+      .cta-button {
+        display: inline-block;
+        padding: 1rem 2.5rem;
+        background-color: $primary-color;
+        color: white;
+        text-decoration: none;
+        font-weight: bold;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        border-radius: 4px;
+        margin-bottom: 2rem;
+        transition: all 0.3s ease;
+        
+        &:hover {
+          background-color: darken($primary-color, 10%);
+          transform: translateY(-2px);
+        }
+      }
+      
+      .author-books {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        
+        .author-book-item {
+          display: flex;
+          gap: 1rem;
+          align-items: center;
+          
+          img {
+            width: 80px;
+            height: 120px;
+            border-radius: 4px;
+            object-fit: cover;
+          }
+          
+          .book-title-small {
+            font-weight: 600;
+            color: $dark-text;
+            margin-bottom: 0.25rem;
+          }
+          
+          .book-price-range {
+            color: #666;
+            font-size: 0.9rem;
+          }
+        }
+      }
+    }
+  }
+}
+
+// Editors Section
+.editors-section {
+  background-color: $white;
+  padding: 4rem 0;
+  
+  .section-title {
+    font-family: 'Georgia', serif;
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: $dark-text;
+    text-align: center;
+    margin-bottom: 1rem;
+  }
+  
+  .section-subtitle {
+    text-align: center;
+    color: $dark-text;
+    margin-bottom: 3rem;
+    font-size: 1.1rem;
+  }
+  
+  .books-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 2rem;
+    
+    .book-item {
+      text-align: center;
+      
+      .book-cover-wrapper {
+        width: 100%;
+        height: 350px;
+        margin-bottom: 1rem;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        
+        img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+        }
+      }
+      
+      .book-title {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: $dark-text;
+        margin-bottom: 0.5rem;
+      }
+      
+      .book-author {
+        color: #666;
+        font-size: 0.9rem;
+        margin-bottom: 0.5rem;
+      }
+      
+      .book-rating {
+        margin-bottom: 0.5rem;
+        
+        .star {
+          color: #ddd;
+          font-size: 1rem;
+          
+          &.filled {
+            color: #FFD700;
+          }
+        }
+      }
+      
+      .book-price {
+        font-size: 1.1rem;
+        font-weight: bold;
+        color: $dark-text;
+      }
+    }
+  }
+}
+
+// Features Section
+.features-section {
+  background-color: $light-bg;
+  padding: 4rem 0;
+  
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 3rem;
+    
+    .feature-item {
+      text-align: center;
+      
+      .feature-icon {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+      }
+      
+      h3 {
+        font-size: 1.3rem;
+        font-weight: bold;
+        color: $dark-text;
+        margin-bottom: 0.5rem;
+      }
+      
+      p {
+        color: #666;
+        font-size: 1rem;
+      }
+    }
+  }
+}
+
+// Publishing Section
+.publishing-section {
+  background-color: $white;
+  padding: 4rem 0;
+  
+  .publishing-content {
+    display: flex;
+    align-items: center;
+    gap: 4rem;
+    
+    .publishing-image {
+      flex: 1;
+      
+      img {
+        width: 100%;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      }
+    }
+    
+    .publishing-text {
+      flex: 1;
+      
+      .section-label {
+        font-size: 0.9rem;
+        color: $dark-text;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 1rem;
+        font-weight: 600;
+      }
+      
+      .section-title {
+        font-family: 'Georgia', serif;
+        font-size: 2.5rem;
+        font-weight: bold;
+        color: $dark-text;
+        margin-bottom: 1.5rem;
+      }
+      
+      .publishing-description {
+        font-size: 1.1rem;
+        color: $dark-text;
+        line-height: 1.6;
+        margin-bottom: 2rem;
+      }
+      
+      .cta-button {
+        display: inline-block;
+        padding: 1rem 2.5rem;
+        background-color: $primary-color;
+        color: white;
+        text-decoration: none;
+        font-weight: bold;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        border-radius: 4px;
+        transition: all 0.3s ease;
+        
+        &:hover {
+          background-color: darken($primary-color, 10%);
+          transform: translateY(-2px);
+        }
+      }
+    }
+  }
+}
+
+// Newsletter Section
+.newsletter-section {
+  background-color: $light-bg;
+  padding: 4rem 0;
+  
+  .newsletter-content {
+    display: flex;
+    align-items: center;
+    gap: 4rem;
+    
+    .newsletter-text {
+      flex: 1;
+      
+      .newsletter-title {
+        font-family: 'Georgia', serif;
+        font-size: 2.5rem;
+        font-weight: bold;
+        color: $dark-text;
+        margin-bottom: 2rem;
+        line-height: 1.3;
+      }
+      
+      .newsletter-form {
+        display: flex;
+        gap: 1rem;
+        
+        input {
+          flex: 1;
+          padding: 1rem 1.5rem;
+          border: 2px solid #ddd;
+          border-radius: 8px;
+          font-size: 1rem;
+          outline: none;
+          
+          &:focus {
+            border-color: $primary-color;
+          }
+        }
+        
+        .cta-button {
+          padding: 1rem 2.5rem;
+          background-color: $primary-color;
+          color: white;
+          border: none;
+          font-weight: bold;
+          text-transform: uppercase;
+          letter-spacing: 1px;
+          border-radius: 8px;
+          cursor: pointer;
+          transition: all 0.3s ease;
+          
+          &:hover {
+            background-color: darken($primary-color, 10%);
+            transform: translateY(-2px);
+          }
+        }
+      }
+    }
+    
+    .newsletter-books {
+      flex: 1;
+      position: relative;
+      height: 400px;
+      
+      .newsletter-book-1,
+      .newsletter-book-2 {
+        position: absolute;
+        width: 200px;
+        height: 300px;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        object-fit: cover;
+      }
+      
+      .newsletter-book-1 {
+        top: 0;
+        left: 0;
+        transform: rotate(-5deg);
+      }
+      
+      .newsletter-book-2 {
+        bottom: 0;
+        right: 0;
+        transform: rotate(5deg);
+      }
+    }
+  }
+}
+
+// Responsive Design
+@media (max-width: 768px) {
+  .hero-section .hero-content {
+    flex-direction: column;
+    
+    .hero-books {
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+  }
+  
+  .bestseller-content,
+  .author-content,
+  .publishing-content,
+  .newsletter-content {
+    flex-direction: column;
+  }
+  
+  .books-grid {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  }
+  
+  .categories-grid {
+    grid-template-columns: 1fr;
+  }
+}

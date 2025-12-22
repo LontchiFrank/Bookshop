@@ -1,0 +1,75 @@
+<div class="details-container" *ngIf="book$ | async as book">
+  <div class="book-cover">
+    <img [src]="book.formats?.['image/jpeg'] || 'https://via.placeholder.com/400x600?text=No+Image'" 
+         [alt]="book.title"
+         (error)="$event.target.src='https://via.placeholder.com/400x600?text=No+Image'">
+    <div class="book-actions">
+      <a [href]="book.formats?.['text/html']" target="_blank" class="btn btn-preview">Preview Online</a>
+      <a [href]="book.formats?.['application/epub+zip'] || book.formats?.['text/plain; charset=utf-8']" 
+         download 
+         class="btn btn-download">Download</a>
+    </div>
+  </div>
+  <div class="book-info">
+    <h1>{{ book.title }}</h1>
+    <div class="rating-section">
+      <div class="stars">
+        <span *ngFor="let i of [1,2,3,4,5]" 
+              [class.filled]="i <= averageRating"
+              class="star">★</span>
+      </div>
+      <span class="rating-text">{{ averageRating }} ({{ comments.length }} reviews)</span>
+    </div>
+    <p class="authors" *ngIf="book.authors && book.authors.length > 0">
+      <strong>Authors:</strong> {{ getAuthors(book) }}
+    </p>
+    <p *ngIf="book.subjects && book.subjects.length > 0">
+      <strong>Subjects:</strong> {{ book.subjects.join(', ') }}
+    </p>
+    <p *ngIf="book.languages && book.languages.length > 0">
+      <strong>Languages:</strong> {{ book.languages.join(', ') }}
+    </p>
+    <p *ngIf="book.download_count">
+      <strong>Downloads:</strong> {{ book.download_count | number }}
+    </p>
+    <div class="summary" *ngIf="book.summaries && book.summaries.length > 0">
+      <h3>Summary</h3>
+      <p>{{ book.summaries[0] }}</p>
+    </div>
+    
+    <div class="comments-section">
+      <h3>Reviews & Comments</h3>
+      <div class="comment-form" *ngIf="isLoggedIn">
+        <textarea placeholder="Write your review..." rows="4"></textarea>
+        <div class="rating-input">
+          <label>Rating:</label>
+          <select>
+            <option value="5">5 Stars</option>
+            <option value="4">4 Stars</option>
+            <option value="3">3 Stars</option>
+            <option value="2">2 Stars</option>
+            <option value="1">1 Star</option>
+          </select>
+        </div>
+        <button class="btn btn-submit">Submit Review</button>
+      </div>
+      <p *ngIf="!isLoggedIn" class="login-prompt">
+        <a routerLink="/login">Sign in</a> to leave a review
+      </p>
+      <div class="comments-list">
+        <div class="comment" *ngFor="let comment of comments">
+          <div class="comment-header">
+            <strong>{{ comment.user }}</strong>
+            <div class="comment-rating">
+              <span *ngFor="let i of [1,2,3,4,5]" 
+                    [class.filled]="i <= comment.rating"
+                    class="star">★</span>
+            </div>
+            <span class="comment-date">{{ comment.date }}</span>
+          </div>
+          <p>{{ comment.comment }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,68 @@
+<div class="search-container">
+  <h1 class="title-search">Search Books</h1>
+  <input type="text" class="search-input" placeholder="Search for books..." #searchInput
+         (keyup.enter)="search(searchInput.value)">
+  <button class="search-button" (click)="search(searchInput.value)" [disabled]="loading">
+    {{ loading ? 'Loading...' : 'Search' }}
+  </button>
+</div>
+
+<div class="filters-container">
+  <div class="category-filters">
+    <h3>Categories</h3>
+    <div class="category-buttons">
+      <button 
+        *ngFor="let category of categories" 
+        [class.active]="selectedCategory === category"
+        (click)="selectCategory(category)"
+        class="category-btn">
+        {{ category | titlecase }}
+      </button>
+    </div>
+  </div>
+  
+  <div class="subject-filters" *ngIf="allSubjects.length > 0">
+    <h3>Filter by Subject</h3>
+    <select class="subject-select" (change)="filterBySubject($any($event.target).value)">
+      <option value="">All Subjects</option>
+      <option *ngFor="let subject of allSubjects" [value]="subject">
+        {{ subject }}
+      </option>
+    </select>
+    <button class="clear-filters" (click)="clearFilters()">Clear Filters</button>
+  </div>
+</div>
+
+<div *ngIf="loading" class="loading">
+  <p>Loading books...</p>
+</div>
+
+<div class="results-container" *ngIf="filteredBooks$ | async as books">
+  <div *ngIf="books.length === 0" class="no-books">
+    <p>No books found. Try searching for a book title or author, or select a different category.</p>
+  </div>
+  <div class="book-card" *ngFor="let book of books">
+    <div class="book-image">
+      <img [src]="getCoverImage(book)" 
+           [alt]="book.title"
+           (error)="$event.target.src='https://via.placeholder.com/200x300?text=No+Image'">
+    </div>
+    <div class="book-info">
+      <h3>{{ book.title }}</h3>
+      <p class="authors">{{ getAuthors(book) }}</p>
+      <div class="book-subjects" *ngIf="getSubjects(book).length > 0">
+        <span class="subject-tag" *ngFor="let subject of getSubjects(book)">
+          {{ subject }}
+        </span>
+      </div>
+      <div class="book-actions">
+        <a [href]="getBookUrl(book)" target="_blank" class="btn btn-preview">
+          View
+        </a>
+        <a [routerLink]="['/book', book.key?.replace('/works/', '')]" class="btn btn-details">
+          Details
+        </a>
+      </div>
+    </div>
+  </div>
+</div>

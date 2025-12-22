@@ -1,0 +1,210 @@
+<!-- Hero Section - Latest Books -->
+<section class="hero-section">
+  <div class="container">
+    <div class="hero-content">
+  <div class="hero-text">
+        <p class="section-label">Latest Books</p>
+        <h1 class="hero-title">You're Only One Book Away From a Good Mood</h1>
+        <p class="hero-description">Discover thousands of books from around the world. Find your next favorite read and immerse yourself in stories that inspire, entertain, and transform.</p>
+        <a routerLink="/search" class="cta-button">DISCOVER NOW</a>
+      </div>
+      <div class="hero-books">
+        <div class="book-cover" *ngFor="let book of latestBooks$ | async">
+          <img [src]="getCoverImage(book)" [alt]="book.title">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Discover Your New Book -->
+<section class="discover-section">
+  <div class="container">
+    <h2 class="section-title">Discover Your New Book</h2>
+    <p class="section-subtitle">Explore our curated collection of handpicked books</p>
+    <div class="books-grid">
+      <div class="book-item" *ngFor="let book of discoverBooks$ | async">
+        <div class="book-cover-wrapper">
+          <img [src]="getCoverImage(book)" [alt]="book.title">
+        </div>
+        <h3 class="book-title">{{ book.title }}</h3>
+        <p class="book-author">{{ getAuthors(book) }}</p>
+        <div class="book-rating">
+          <span class="star filled">★</span>
+          <span class="star filled">★</span>
+          <span class="star filled">★</span>
+          <span class="star filled">★</span>
+          <span class="star">★</span>
+        </div>
+        <p class="book-price">$15.00</p>
+      </div>
+    </div>
+    <a routerLink="/search" class="discover-button">DISCOVER MORE BOOKS</a>
+  </div>
+</section>
+
+<!-- Choose By Category -->
+<section class="categories-section">
+  <div class="container">
+    <h2 class="section-title">Choose By Category</h2>
+    <div class="categories-grid">
+      <div class="category-card" *ngFor="let category of categories" [style.background-image]="'url(' + category.image + ')'">
+        <div class="category-overlay">
+          <h3>{{ category.name }}</h3>
+        </div>
+      </div>
+    </div>
+    <a routerLink="/search" class="discover-button">SEE ALL CATEGORIES</a>
+  </div>
+</section>
+
+<!-- World's Best Seller -->
+<section class="bestseller-section">
+  <div class="bestseller-content">
+    <div class="bestseller-image">
+      <div class="bestseller-book" *ngIf="bestSeller$ | async as book">
+        <img [src]="getCoverImage(book)" [alt]="book.title">
+      </div>
+    </div>
+    <div class="bestseller-text">
+      <p class="section-label">World's Best Seller</p>
+      <h2 class="bestseller-title" *ngIf="bestSeller$ | async as book">{{ book.title }}</h2>
+      <p class="bestseller-description" *ngIf="bestSeller$ | async as book">
+        {{ getAuthors(book) }} presents a captivating story that has captured the hearts of readers worldwide. 
+        This bestseller combines compelling narrative with unforgettable characters.
+      </p>
+      <a routerLink="/search" class="cta-button">BUY NOW</a>
+    </div>
+  </div>
+</section>
+
+<!-- Author of the Month -->
+<section class="author-section">
+  <div class="container">
+    <h2 class="section-title">Author of the Month</h2>
+    <div class="author-content">
+      <div class="author-image">
+        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400" alt="Author">
+      </div>
+      <div class="author-info">
+        <h3 class="author-name">Melissa Miner</h3>
+        <p class="author-bio">Award-winning author known for her compelling narratives and rich character development. 
+        Her works have been translated into multiple languages and have touched the hearts of millions of readers worldwide.</p>
+        <a routerLink="/search" class="cta-button">READ MORE</a>
+        <div class="author-books">
+          <div class="author-book-item">
+            <img src="https://via.placeholder.com/80x120" alt="Book">
+            <div>
+              <p class="book-title-small">Cyber Angel</p>
+              <p class="book-price-range">$15.00 - $20.00</p>
+            </div>
+          </div>
+          <div class="author-book-item">
+            <img src="https://via.placeholder.com/80x120" alt="Book">
+            <div>
+              <p class="book-title-small">Ark Forging</p>
+              <p class="book-price-range">$18.00 - $25.00</p>
+            </div>
+          </div>
+          <div class="author-book-item">
+            <img src="https://via.placeholder.com/80x120" alt="Book">
+            <div>
+              <p class="book-title-small">Now You See Me</p>
+              <p class="book-price-range">$16.00 - $18.00</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Picked By Editors -->
+<section class="editors-section">
+  <div class="container">
+    <h2 class="section-title">Picked By Editors</h2>
+    <p class="section-subtitle">Our editorial team's favorite selections</p>
+    <div class="books-grid">
+      <div class="book-item" *ngFor="let book of editorsPick$ | async">
+        <div class="book-cover-wrapper">
+          <img [src]="getCoverImage(book)" [alt]="book.title">
+        </div>
+        <h3 class="book-title">{{ book.title }}</h3>
+        <p class="book-author">{{ getAuthors(book) }}</p>
+        <div class="book-rating">
+          <span class="star filled">★</span>
+          <span class="star filled">★</span>
+          <span class="star filled">★</span>
+          <span class="star filled">★</span>
+          <span class="star filled">★</span>
+        </div>
+        <p class="book-price">$18.00</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Features -->
+<section class="features-section">
+  <div class="container">
+    <div class="features-grid">
+      <div class="feature-item">
+        <div class="feature-icon">🚚</div>
+        <h3>Worldwide Free Shipping</h3>
+        <p>Free shipping on all orders worldwide</p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">♻️</div>
+        <h3>Free Returns For All</h3>
+        <p>30-day return policy for all purchases</p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">%</div>
+        <h3>10% Student Discounts</h3>
+        <p>Special discounts for students</p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">🎁</div>
+        <h3>Gift Vouchers</h3>
+        <p>Perfect gifts for book lovers</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Self-Publishing Section -->
+<section class="publishing-section">
+  <div class="container">
+    <div class="publishing-content">
+      <div class="publishing-image">
+        <img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?w=600" alt="Typewriter">
+      </div>
+      <div class="publishing-text">
+        <p class="section-label">Become Our Partner</p>
+        <h2 class="section-title">Self - Publishing And Book Writing</h2>
+        <p class="publishing-description">Join our community of authors and publishers. 
+        We provide a platform for self-publishing and help bring your stories to life.</p>
+        <a routerLink="/register" class="cta-button">CONTACT NOW</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Newsletter Section -->
+<section class="newsletter-section">
+  <div class="container">
+    <div class="newsletter-content">
+      <div class="newsletter-text">
+        <h2 class="newsletter-title">Join Book Lovers Community and Get Latest Updates</h2>
+        <form (ngSubmit)="subscribe()" class="newsletter-form">
+          <input type="email" [(ngModel)]="email" name="email" placeholder="Your Email Address" required>
+          <button type="submit" class="cta-button">SUBSCRIBE</button>
+        </form>
+      </div>
+      <div class="newsletter-books">
+        <img src="https://via.placeholder.com/200x300" alt="Book 1" class="newsletter-book-1">
+        <img src="https://via.placeholder.com/200x300" alt="Book 2" class="newsletter-book-2">
+      </div>
+    </div>
+  </div>
+</section>
